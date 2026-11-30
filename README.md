@@ -1,5 +1,5 @@
 # Samsung ML-1210 PPD + Ghostscript 10.04.0
-New versions of Ghostscript(starting with 10.08.0) no longer include the `gdi` printer driver and may break people's workflows.
+New versions of Ghostscript (starting with 10.08.0) no longer include the `gdi` printer driver and may break people's workflows.
 This repo contains the Ghostscript 10.04.0 source tree and a Foomatic/OpenPrinting PPD for the Samsung ML-1210 so you can build Ghostscript and add the printer to CUPS.
 
 ## Usage
@@ -8,16 +8,18 @@ This repo contains the Ghostscript 10.04.0 source tree and a Foomatic/OpenPrinti
 git clone https://github.com/vazhmax/samsung-ml1210-ppd.git
 cd samsung-ml1210-ppd
 ```
-2. Build Ghostscript using the upstream guide:  [Ghostscript 10.04.0 build docs](https://ghostscript.readthedocs.io/en/gs10.04.0/Make.html)
+2. Download Ghostscript executable from Releases page or build it yourself using the upstream guide:  [Ghostscript 10.04.0 build docs](https://ghostscript.readthedocs.io/en/gs10.04.0/Make.html)
 3. Find the printer URI:
 ```sh
 lpinfo -v
 ```
-4. Add the printer to CUPS
+4. Edit `samsung.ppd` so the Ghostscript path points to your `gs` executable
+   (for example, `/opt/ghostscript/gs`).
+5. Add the printer to CUPS using command line or CUPS GUI service(localhost:631 by default)
 ```sh
 sudo lpadmin -p Samsung_ML-1210 -E -v 'yourURI' -P ./samsung.ppd
 ```
-5. Test
+6. Test if printer works
 ```sh
 lp -d Samsung_ML-1210 test.pdf
 ```
